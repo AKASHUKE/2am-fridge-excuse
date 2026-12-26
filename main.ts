@@ -2,6 +2,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The 2 AM fridge excuse, under 15 words.
+// Craft note: witness protection turns a midnight snack check into a rescue mission.
+const title = "The 2 AM Fridge Excuse";
+const wordLimit = 14;
+const expectedWords = 12;
 const line = "The cheesecake filed for witness protection; I only checked if it escaped.";
 
 if (line.length > 1000) throw new Error("line too long: " + line.length);
@@ -14,3 +18,6 @@ mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "entry.txt"), line + "\n");
 console.log(line);
 console.log(`(${line.length} chars, ${line.trim().split(/\s+/).length} words)`);
+if (line.trim().split(/\s+/).length !== expectedWords) throw new Error(title + ": unexpected word count");
+if (!line.includes("witness protection")) throw new Error(title + ": excuse must keep witness protection");
+if (line.trim().split(/\s+/).length > wordLimit) throw new Error(title + ": over the word limit");
